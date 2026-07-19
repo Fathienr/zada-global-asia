@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Animations — reveal-on-scroll utility classes + keyframes
+   Lightweight: only transform/opacity are animated for performance.
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+[data-reveal="up"]    { transform: translateY(28px); }
+[data-reveal="left"]  { transform: translateX(-36px); }
+[data-reveal="right"] { transform: translateX(36px); }
+[data-reveal="zoom"]  { transform: scale(0.92); }
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition-duration: 0.001s; opacity: 1; transform: none; }
+}
+
+/* ---------------------------------- Blobs ----------------------------------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.blob--1 {
+  width: 480px; height: 480px;
+  top: -140px; left: -120px;
+  background: radial-gradient(circle, rgba(59,130,246,0.55), transparent 70%);
+  animation: float-a 16s ease-in-out infinite;
+}
+.blob--2 {
+  width: 420px; height: 420px;
+  bottom: -160px; right: -80px;
+  background: radial-gradient(circle, rgba(29,78,216,0.45), transparent 70%);
+  animation: float-b 18s ease-in-out infinite;
+}
+.blob--3 {
+  width: 300px; height: 300px;
+  top: 40%; left: 55%;
+  background: radial-gradient(circle, rgba(96,165,250,0.35), transparent 70%);
+  animation: float-a 13s ease-in-out infinite reverse;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.08); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -40px) scale(1.05); }
+}
+
+/* Mesh grid overlay in hero, very subtle */
+.mesh-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle at 50% 35%, black 0%, transparent 72%);
+}
+
+/* ---------------------------------- Aperture opening ------------------------- */
+@keyframes aperture-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.loader .aperture-blade {
+  animation: none;
+}
+.aperture--loading .aperture-blade {
+  animation: blade-breathe 1.6s var(--ease-in-out) infinite;
+}
+@keyframes blade-breathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(10deg) scale(0.94); }
+}
+
+.hero__visual .aperture-blade {
+  transition: transform 1.4s var(--ease-out);
+}
+
+/* Reduced-motion: freeze decorative loops entirely */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .aperture--loading .aperture-blade { animation: none !important; }
+}
+
+/* Gradient breathing text for hero accent word */
+.gradient-anim {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Counter tick micro-pulse */
+@keyframes stat-pulse {
+  0% { text-shadow: 0 0 0 rgba(59,130,246,0); }
+  50% { text-shadow: 0 0 18px rgba(59,130,246,0.55); }
+  100% { text-shadow: 0 0 0 rgba(59,130,246,0); }
+}
+.stat-card__value.is-counting { animation: stat-pulse 1.4s ease-out; }

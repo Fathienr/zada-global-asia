@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* ---------------------------------- Buttons -------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn--primary {
+  background: var(--gradient-brand);
+  color: #f8fbff;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+}
+.btn--primary:hover {
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: var(--glass-bg);
+  color: var(--color-text);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+.btn--ghost:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-strong);
+  transform: translateY(-2px);
+}
+
+.btn--icon svg { width: 16px; height: 16px; transition: transform var(--dur-fast) var(--ease-out); }
+.btn:hover .btn--icon svg,
+.btn:hover svg.arrow { transform: translateX(3px); }
+
+.btn--sm { padding: 0.6rem 1.15rem; font-size: 0.85rem; }
+.btn--block { width: 100%; justify-content: center; }
+
+/* ---------------------------------- Glass panel ---------------------------- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------------------------------- Aperture motif -------------------------
+   The recurring signature shape: camera iris blades. Used in the loader,
+   the hero ring, and as a small glyph replacing generic bullet numbers. */
+.aperture {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.aperture svg { display: block; }
+.aperture-blade {
+  transform-origin: 60px 60px;
+  transition: transform var(--dur-med) var(--ease-in-out);
+}
+
+.aperture-icon {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  color: var(--accent-400);
+}
+
+/* ---------------------------------- Service cards --------------------------- */
+.service-card {
+  position: relative;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-fast) ease, box-shadow var(--dur-med) ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity var(--dur-med) ease;
+  pointer-events: none;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lift), var(--shadow-glow);
+}
+.service-card:hover::before { opacity: 1; }
+
+.service-card__glow {
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(59,130,246,0.35), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) ease;
+  opacity: 0.5;
+}
+.service-card:hover .service-card__glow { transform: scale(1.25); opacity: 0.9; }
+
+.service-card__icon-wrap {
+  width: 58px; height: 58px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--gradient-brand-soft);
+  border: 1px solid var(--glass-border);
+  margin-bottom: var(--space-md);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.service-card:hover .service-card__icon-wrap { transform: scale(1.08) rotate(-4deg); }
+
+.service-card__icon-wrap svg { width: 28px; height: 28px; color: var(--accent-300); }
+
+.service-card__index {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-muted-2);
+}
+
+.service-card__title { font-size: var(--fs-h3); margin-bottom: var(--space-2xs); }
+
+.service-card__desc {
+  font-size: 0.92rem;
+  color: var(--color-text-dim);
+  flex-grow: 1;
+}
+
+.service-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--glass-border);
+}
+
+.service-card__tag {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* ---------------------------------- Why-us cards ---------------------------- */
+.why-card {
+  padding: var(--space-md);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease;
+}
+.why-card:hover { transform: translateY(-4px); border-color: var(--glass-border-hover); }
+
+.why-card__icon {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--gradient-brand-soft);
+  color: var(--accent-300);
+}
+.why-card__icon svg { width: 22px; height: 22px; }
+
+.why-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.why-card p { font-size: 0.88rem; }
+
+/* ---------------------------------- Stat cards ------------------------------ */
+.stat-card {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.15rem;
+}
+
+.stat-card__label {
+  margin-top: var(--space-2xs);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------------------------------- Workflow steps -------------------------- */
+.workflow__step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.workflow__node {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-300);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.workflow__step.is-active .workflow__node,
+.workflow__step:hover .workflow__node {
+  border-color: var(--accent-400);
+  box-shadow: 0 0 24px rgba(59,130,246,0.45);
+  transform: translateY(-3px);
+}
+.workflow__node svg { width: 22px; height: 22px; }
+
+.workflow__step h4 { font-size: 0.95rem; }
+.workflow__step p { font-size: 0.8rem; max-width: 160px; }
+
+/* ---------------------------------- Loader ---------------------------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+}
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.loader__word {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.loader__word b { color: var(--accent-300); font-weight: 600; }
+
+/* ---------------------------------- Badge / pill ----------------------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text-dim);
+}
+.pill span.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-400);
+  box-shadow: 0 0 8px var(--accent-400);
+}
+
+/* ---------------------------------- About visual ----------------------------- */
+.about__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.about__visual-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.about__badge {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  right: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.about__badge b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+.about__badge span { font-size: 0.78rem; color: var(--color-muted); }
+
+.about__point {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+.about__point svg { width: 18px; height: 18px; color: var(--accent-400); flex-shrink: 0; margin-top: 2px; }

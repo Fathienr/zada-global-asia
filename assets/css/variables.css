@@ -1,0 +1,92 @@
+/* ==========================================================================
+   ZADA GLOBAL ASIA — Design Tokens
+   Palette: deep navy/slate base, single blue gradient accent (no rainbow).
+   Signature motif: the camera aperture (iris) — used in loader, hero ring,
+   card corner glow and section dividers. Grounded in the company's business:
+   photography, photo booth, yearbook production.
+   ========================================================================== */
+
+:root {
+  /* ---- Base surfaces (Primary #0F172A / Secondary #111827) ------------- */
+  --color-bg: #0a0e1a;
+  --color-primary: #0f172a;      /* slate-900 */
+  --color-secondary: #111827;    /* gray-900 */
+  --color-surface: #131b2e;
+  --color-surface-2: #0d1424;
+
+  /* ---- Glass ------------------------------------------------------------ */
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-hover: rgba(96, 165, 250, 0.45);
+
+  /* ---- Typography color -------------------------------------------------- */
+  --color-text: #f4f6fb;
+  --color-text-dim: #c7cee0;
+  --color-muted: #8a93a8;
+  --color-muted-2: #5c6685;
+
+  /* ---- Accent — single blue family, no competing hues -------------------- */
+  --accent-700: #1d4ed8;
+  --accent-500: #3b82f6;
+  --accent-400: #60a5fa;
+  --accent-300: #93c5fd;
+  --accent-glow: #2563eb;
+
+  --gradient-brand: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(29,78,216,0.18) 0%, rgba(59,130,246,0.14) 55%, rgba(96,165,250,0.10) 100%);
+  --gradient-text: linear-gradient(100deg, #dbeafe 0%, #93c5fd 45%, #3b82f6 100%);
+
+  /* ---- Typography --------------------------------------------------------- */
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --font-body: 'Inter', 'Poppins', sans-serif;
+
+  --fs-hero: clamp(2.6rem, 6vw, 5.2rem);
+  --fs-h1: clamp(2.1rem, 4vw, 3.4rem);
+  --fs-h2: clamp(1.6rem, 2.8vw, 2.4rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8rem;
+
+  /* ---- Spacing scale --------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  --container-w: 1200px;
+  --container-pad: clamp(1.25rem, 5vw, 3rem);
+
+  /* ---- Radii & shadow ---------------------------------------------------- */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 24px 60px rgba(2, 8, 23, 0.55);
+  --shadow-glow: 0 0 0 1px rgba(96,165,250,0.15), 0 0 40px rgba(37,99,235,0.25);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.6s;
+  --dur-slow: 1s;
+
+  --z-cursor: 999;
+  --z-nav: 500;
+  --z-loader: 900;
+}
+
+/* Respect reduced motion globally via a single flag consumed in animations.css */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.001s; --dur-med: 0.001s; --dur-slow: 0.001s; }
+}

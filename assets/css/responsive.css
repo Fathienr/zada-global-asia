@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Responsive — tablet & mobile adjustments
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__visual { min-height: 320px; order: -1; }
+  .about__grid { grid-template-columns: 1fr; }
+  .about__visual { max-width: 420px; margin-inline: auto; }
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .navbar__links { display: none; }
+  .navbar__cta { display: none; }
+  .navbar__toggle { display: flex; }
+
+  .navbar__mobile {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    background: rgba(8, 11, 20, 0.98);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    transform: translateY(-100%);
+    transition: transform var(--dur-med) var(--ease-in-out);
+    z-index: 495;
+  }
+  .navbar__mobile.is-open { transform: translateY(0); display: flex; }
+  .navbar__mobile a { font-size: 1.3rem; font-family: var(--font-display); }
+  .navbar__mobile .btn { margin-top: var(--space-sm); }
+
+  .navbar__mobile-close {
+    position: absolute;
+    top: 1.4rem; right: var(--container-pad);
+    background: none; border: 1px solid var(--glass-border);
+    width: 42px; height: 42px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-text);
+  }
+
+  /* Workflow becomes a vertical timeline on smaller screens */
+  .workflow__track {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .workflow__line {
+    top: 0; bottom: 0; left: 26px; right: auto;
+    width: 1px; height: auto;
+    background: linear-gradient(180deg, transparent, var(--glass-border) 10%, var(--glass-border) 90%, transparent);
+  }
+  .workflow__step {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
+  .workflow__step p { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  .services__grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .hero__stats { flex-wrap: wrap; gap: var(--space-md); }
+  .about__points { grid-template-columns: 1fr; }
+  .cta { padding: var(--space-xl) var(--space-md); }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+}
